@@ -39,6 +39,14 @@
     const message = form.parentElement.querySelector(".newsletter-msg");
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (form.dataset.mailto) {
+        // no sign-up program on this hosting: the visitor's email app opens with the request ready to send
+        const email = form.elements.email.value.trim();
+        const body = `Please add me to the Amber House India newsletter.\n\nMy email: ${email}`;
+        window.location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent("Newsletter sign-up")}&body=${encodeURIComponent(body)}`;
+        message.textContent = "Your email app is opening: press Send and you are on our list. Thank you!";
+        return;
+      }
       const button = form.querySelector("button");
       button.disabled = true;
       message.textContent = "Sending…";
