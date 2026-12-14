@@ -165,8 +165,7 @@ a.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
 .other b { font: 700 10px var(--sans); letter-spacing: .14em; color: #f0cf96; }
 
 /* guest reviews (from AmberHouse OS) and the form to write one */
-.reviews { padding: clamp(60px, 9vw, 100px) 20px; text-align: center; background: var(--bg); }
-.welcome + .reviews, .details + .reviews { padding-top: 0; }
+.reviews { padding: clamp(60px, 9vw, 100px) 20px; text-align: center; background: var(--bg-alt); }
 button.pill { cursor: pointer; transition: transform .15s, filter .15s; }
 button.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
 .rv-summary { margin: 0; font: 600 12px/1.8 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
