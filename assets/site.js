@@ -180,6 +180,11 @@
       reviewBox.showModal();
     });
     reviewBox.querySelector(".rv-close").addEventListener("click", () => reviewBox.close());
+    // amberhouseindia.com/review (or #write-review) opens the form straight away.
+    if (location.hash === "#write-review") reviewBox.showModal();
+    reviewBox.addEventListener("close", () => {
+      if (location.hash === "#write-review") history.replaceState(null, "", location.pathname + location.search);
+    });
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();

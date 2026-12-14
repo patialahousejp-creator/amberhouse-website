@@ -60,6 +60,8 @@ a.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
   cursor: pointer; font-size: 16px; line-height: 1; }
 .theme-toggle:hover { border-color: var(--gold); }
 .call-short { display: none; }
+.nav a { white-space: nowrap; }
+@media (max-width: 1240px) { .nav { gap: 18px; } .call-long { display: none; } .call-short { display: inline; } }
 @media (max-width: 1020px) { .nav { display: none; } .theme-toggle { margin-left: auto; } .call { font-size: 9.5px; padding: 9px 12px; } }
 @media (max-width: 480px) { .call-long { display: none; } .call-short { display: inline; } .brand-text b { font-size: 15px; } }
 
@@ -97,7 +99,7 @@ a.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
 /* the five farms, one at a time: a full-screen picture, then its information */
 .farms-head { padding: clamp(60px, 9vw, 100px) 20px 50px; background: var(--bg-alt); text-align: center; }
 .farm-index { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
-.story-pic { position: relative; height: 88svh; min-height: 420px; overflow: hidden; background: #0d0b09; }
+.story-pic { display: block; position: relative; height: 88svh; min-height: 420px; overflow: hidden; background: #0d0b09; }
 .story-pic img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.05); transition: transform 1.6s ease-out; }
 .story-pic.in img { transform: scale(1); }
 .story-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, .72) 100%); }
@@ -164,7 +166,7 @@ a.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
 
 /* guest reviews (from AmberHouse OS) and the form to write one */
 .reviews { padding: clamp(60px, 9vw, 100px) 20px; text-align: center; background: var(--bg); }
-.reviews.alt { background: var(--bg-alt); }
+.welcome + .reviews, .details + .reviews { padding-top: 0; }
 button.pill { cursor: pointer; transition: transform .15s, filter .15s; }
 button.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
 .rv-summary { margin: 0; font: 600 12px/1.8 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
@@ -172,7 +174,6 @@ button.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
   margin: 34px auto 0; text-align: left; }
 .rv-list:empty { display: none; }
 .rv-card { display: flex; flex-direction: column; gap: 12px; padding: 24px; background: var(--box); border: 1px solid var(--line); border-radius: 12px; }
-.reviews.alt .rv-card { background: var(--bg); }
 .rv-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .rv-stars-show { color: var(--gold); font-size: 18px; letter-spacing: .1em; }
 .rv-badge { font: 600 10px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ok); }
