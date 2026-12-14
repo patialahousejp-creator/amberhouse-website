@@ -1,0 +1,42 @@
+# Every 30 minutes: copy the published guest reviews from AmberHouse OS into assets/reviews.json, so the
+# website shows them at once even while the app (free plan) is waking up. Commits only when they changed.
+name: Guest reviews
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: reviews
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the published reviews
+        run: |
+          for i in 1 2 3; do
+            curl -fsS --max-time 100 "https://amberhouse-os.onrender.com/api/public/reviews" -o /tmp/reviews.json && break
+            sleep 30
+          done
+          python3 - <<'PY'
+          import json
+          data = json.load(open("/tmp/reviews.json", encoding="utf-8"))
+          assert isinstance(data.get("reviews"), list) and isinstance(data.get("farms"), list)
+          with open("assets/reviews.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+              f.write("\n")
+          PY
+      - name: Save them if they changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- assets/reviews.json; then echo "No change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/reviews.json
+          git commit -m "Guest reviews: refresh the saved copy"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null || true

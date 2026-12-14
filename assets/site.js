@@ -63,6 +63,185 @@
     });
   }
 
+  // Guest reviews, from AmberHouse OS: the saved copy first (at once), then the newest from the app, which can
+  // take up to a minute to wake up. A review's text is only ever put on the page as text.
+  const reviewBox = document.querySelector(".review-box");
+  const reviewSections = document.querySelectorAll(".reviews");
+  if (reviewBox) {
+    const API = reviewBox.dataset.api;
+    const farmKeys = JSON.parse(document.getElementById("farm-keys")?.textContent || "{}");
+    const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+      "October", "November", "December"];
+    const stars = (n) => "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
+    const monthName = (ym) => `${MONTHS[Number(ym.slice(5, 7)) - 1].slice(0, 3)} ${ym.slice(0, 4)}`;
+    const make = (tag, cls, text) => {
+      const el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (text) el.textContent = text;
+      return el;
+    };
+    let latest = null;
+    let fromApp = false;
+
+    const card = (r, withFarm) => {
+      const el = make("article", "rv-card");
+      const top = make("div", "rv-top");
+      const shown = make("span", "rv-stars-show", stars(r.rating));
+      shown.setAttribute("role", "img");
+      shown.setAttribute("aria-label", `${r.rating} out of 5 stars`);
+      top.append(shown);
+      if (r.verified) top.append(make("span", "rv-badge", "✓ Verified stay"));
+      const by = make("p", "rv-by");
+      by.append(make("b", "", r.name));
+      const bits = [r.place, r.stayMonth ? `stayed ${monthName(r.stayMonth)}` : ""].filter(Boolean);
+      if (bits.length) by.append(` · ${bits.join(" · ")}`);
+      const farm = farmKeys[r.farm];
+      if (withFarm && farm) {
+        const link = make("a", "", farm.name);
+        link.href = farm.url;
+        by.append(" · ", link);
+      }
+      el.append(top, make("p", "rv-body", r.body), by);
+      return el;
+    };
+
+    const render = () => {
+      if (!latest || !Array.isArray(latest.reviews)) return;
+      for (const section of reviewSections) {
+        const farm = section.dataset.farm;
+        const list = latest.reviews.filter((r) => (farm ? r.farm === farm : farmKeys[r.farm]));
+        const count = list.length;
+        const average = count ? list.reduce((sum, r) => sum + r.rating, 0) / count : 0;
+        const summary = section.querySelector(".rv-summary");
+        summary.hidden = count === 0;
+        summary.textContent = count
+          ? `${stars(Math.round(average))}   ${average.toFixed(1)} out of 5 · ${count} review${count === 1 ? "" : "s"}`
+          : "";
+        section.querySelector(".rv-empty").hidden = count > 0;
+        const all = section.dataset.all === "1";
+        const more = section.querySelector(".rv-more");
+        more.hidden = all || count <= 6;
+        more.textContent = `Show all ${count} reviews`;
+        section.querySelector(".rv-list").replaceChildren(...list.slice(0, all ? count : 6).map((r) => card(r, !farm)));
+      }
+    };
+
+    const loadFromApp = (fresh) =>
+      fetch(API, fresh ? { cache: "no-cache" } : {})
+        .then((response) => (response.ok ? response.json() : null))
+        .then((data) => {
+          if (data && Array.isArray(data.reviews)) {
+            fromApp = true;
+            latest = data;
+            render();
+          }
+        })
+        .catch(() => {});
+
+    if (reviewSections.length) {
+      fetch(reviewBox.dataset.saved, { cache: "no-cache" })
+        .then((response) => (response.ok ? response.json() : null))
+        .then((data) => {
+          if (data && !fromApp) {
+            latest = data;
+            render();
+          }
+        })
+        .catch(() => {});
+      for (const section of reviewSections) {
+        section.querySelector(".rv-more").addEventListener("click", () => {
+          section.dataset.all = "1";
+          render();
+        });
+      }
+    }
+    // Asking for the reviews also wakes the app, so a review written now is sent quickly.
+    loadFromApp(false);
+
+    const form = reviewBox.querySelector("form");
+    const f = form.elements;
+    const message = reviewBox.querySelector(".rv-msg");
+    const word = reviewBox.querySelector(".rv-star-word");
+    const WORDS = ["", "Poor", "Fair", "Good", "Very good", "Excellent"];
+    const today = new Date();
+    for (let i = 0; i < 36; i++) {
+      const d = new Date(today.getFullYear(), today.getMonth() - i, 1);
+      f.stayMonth.append(new Option(`${MONTHS[d.getMonth()]} ${d.getFullYear()}`,
+        `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`));
+    }
+    form.addEventListener("change", (event) => {
+      if (event.target.name === "rating") word.textContent = WORDS[Number(event.target.value)];
+    });
+    document.addEventListener("click", (event) => {
+      const opener = event.target.closest("[data-review]");
+      if (!opener) return;
+      if (opener.dataset.review) f.farm.value = opener.dataset.review;
+      message.textContent = "";
+      reviewBox.showModal();
+    });
+    reviewBox.querySelector(".rv-close").addEventListener("click", () => reviewBox.close());
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const rating = form.querySelector('input[name="rating"]:checked');
+      const problem =
+        (!f.farm.value && [f.farm, "Please choose the farm you stayed at."]) ||
+        (!rating && [form.querySelector('input[name="rating"]'), "Please give 1 to 5 stars."]) ||
+        (f.body.value.trim().length < 20 && [f.body, "Please write at least a few lines (20 letters or more)."]) ||
+        (f.name.value.trim().length < 2 && [f.name, "Please write your name."]) ||
+        (f.phone.value.replace(/\D/g, "").length < 10 && [f.phone, "Please enter the phone number you booked with."]) ||
+        (!f.consent.checked && [f.consent, "Please tick the box so we may show your review."]);
+      if (problem) {
+        message.textContent = problem[1];
+        problem[0].focus();
+        return;
+      }
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      message.textContent = "Sending… This can take up to a minute if our booking system was resting.";
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), 100000);
+      try {
+        const response = await fetch(API, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          signal: stop.signal,
+          body: JSON.stringify({
+            farm: f.farm.value,
+            rating: Number(rating.value),
+            body: f.body.value,
+            name: f.name.value,
+            place: f.place.value,
+            stayMonth: f.stayMonth.value,
+            phone: f.phone.value,
+            consent: f.consent.checked,
+            website: f.leave_empty.value,
+          }),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (response.ok) {
+          form.reset();
+          word.textContent = "";
+          if (result.status === "PUBLISHED") {
+            message.textContent = "Thank you! We found your stay, so your review is on the website now, marked ✓ Verified stay.";
+            loadFromApp(true);
+          } else {
+            message.textContent = "Thank you! Your review will appear once we have read it. (The phone number didn't match a stay at this farm.)";
+          }
+        } else {
+          const field = result.error?.details?.fields?.[0];
+          message.textContent = field?.message || result.error?.message || "Couldn't send just now. Please try again in a minute.";
+          if (field && f[field.field]?.focus) f[field.field].focus();
+        }
+      } catch {
+        message.textContent = "Couldn't send just now. Please try again in a minute, or send us your review on WhatsApp.";
+      } finally {
+        clearTimeout(timer);
+        button.disabled = false;
+      }
+    });
+  }
+
   // Photo viewer: tap a photo to see it large with its code; arrows, keys or a swipe for the next one.
   const list = document.getElementById("photos");
   const box = document.querySelector(".lightbox");
