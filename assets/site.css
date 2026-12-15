@@ -134,13 +134,16 @@ a.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
 .facts { margin: 14px 0 0; font: 600 11.5px/1.8 var(--sans); letter-spacing: .18em; text-transform: uppercase; }
 .desc p { margin: 0 0 14px; font: 400 15.5px/1.85 var(--sans); color: var(--muted); }
 .ideal { margin: 22px 0 0; font: italic 400 19px var(--display); }
-.ideal span { font: 600 10px var(--sans); font-style: normal; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); margin-right: 10px; }
+.ideal .lbl { font: 600 10px var(--sans); font-style: normal; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); margin-right: 10px; }
 .gallery { padding: 10px 0 clamp(50px, 8vw, 90px); background: var(--bg-alt); }
 .gallery-head { padding-top: clamp(50px, 8vw, 80px); }
 .gallery-note { max-width: 700px; margin: 16px auto 0; padding: 0 20px; text-align: center; font: italic 400 18px/1.5 var(--display); color: var(--accent); }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: var(--wrap); margin: 34px auto 0; padding: 0 16px; }
+.grid { --gap: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); max-width: var(--wrap); margin: 34px auto 0; padding: 0 16px;
+  container-type: inline-size; }
 .grid.two { grid-template-columns: repeat(2, 1fr); max-width: 940px; }
-@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+/* three photos a row down to tablets, so every row keeps the shape it was laid out with (portraits stay with
+   portraits); one a row on phones */
+@media (max-width: 900px) { .grid { --gap: 12px; } }
 @media (max-width: 560px) { .grid, .grid.two { grid-template-columns: 1fr; } }
 .shot { margin: 0; }
 .shot button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; overflow: hidden; border-radius: 6px; }
@@ -151,8 +154,10 @@ a.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
 .shot.tall img { aspect-ratio: 3 / 4; }
 .shot.span2 { grid-column: span 2; }
 .shot.span2 img { aspect-ratio: 8 / 3; }
-@media (max-width: 900px) { .shot.span2 { grid-column: 1 / -1; } }
-@media (max-width: 560px) { .shot.wide img, .shot.span2 img { aspect-ratio: 4 / 3; } .shot.tall img { aspect-ratio: 4 / 5; } }
+/* a double-width photo is exactly as tall as the single photo beside it: 3/4 of one column, gap left out
+   (founder, 14-12-2026: "AH-02-03 is slightly up") */
+@media (min-width: 561px) { .grid:not(.two) .shot.span2 img { aspect-ratio: auto; height: calc((100cqw - 2 * var(--gap)) / 4); } }
+@media (max-width: 560px) { .shot.span2 { grid-column: 1 / -1; } .shot.wide img, .shot.span2 img { aspect-ratio: 4 / 3; } .shot.tall img { aspect-ratio: 4 / 5; } }
 .shot figcaption { margin-top: 8px; font: 400 12.5px/1.4 var(--sans); color: var(--muted); }
 .shot figcaption b { color: var(--accent); font-weight: 700; letter-spacing: .08em; margin-right: 8px; }
 .others { padding: clamp(60px, 8vw, 90px) 0 20px; }
@@ -290,4 +295,28 @@ button.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .story-pic img { transform: none; transition: none; }
   .scroll-cue span { animation: none; }
+}
+
+/* clean lines everywhere (founder, 14-12-2026: on mobile some text "not in symmetry"): phrases never break in the
+   middle; on phones each phrase gets its own centred line, so no line ends with a lone "·"; headings break into
+   even lines; no single word left alone on a last line */
+.nw, .dl .g { white-space: nowrap; }
+.dl.line { display: block; }
+@media (max-width: 760px) {
+  .dl .dsep { display: none; }
+  .dl .g { display: block; white-space: normal; text-wrap: balance; }
+  .ideal .lbl { display: block; margin: 0 0 6px; }
+}
+h1, h2, h3, h4, .headline, .under-big, .gallery-note, .rv-intro, .kicker, .book-note, .story-title .script { text-wrap: balance; }
+.lead, .intro, .desc p, .rv-body, .band p, .box p { text-wrap: pretty; }
+.band-farms a, .rv-by a { white-space: nowrap; }
+/* phones: buttons one under another, all the same width */
+@media (max-width: 560px) {
+  .cta { flex-direction: column; align-items: center; }
+  .cta > .big-pill { width: min(100%, 320px); }
+}
+/* every button big enough for a finger on a phone or tablet */
+@media (pointer: coarse), (max-width: 760px) {
+  a.pill, button.pill { min-height: 44px; }
+  .scroll-cue { padding: 8px 18px; }
 }
