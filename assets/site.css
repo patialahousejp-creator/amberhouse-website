@@ -101,16 +101,18 @@ a.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
 /* the five farms, one at a time: a full-screen picture, then its information */
 .farms-head { padding: clamp(60px, 9vw, 100px) 20px 50px; background: var(--bg-alt); text-align: center; }
 .farm-index { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
-.story-pic { display: block; position: relative; height: 88svh; min-height: 420px; overflow: hidden; background: #0d0b09; }
+/* founder, 17-12-2026: "The name of farms are merging in their respective pictures": no writing on a photo. The
+   picture keeps the screen less the name's height, and the name sits on the page colour just below it, under a
+   gold line, so picture and name are seen together */
+.story-pic { display: block; position: relative; height: calc(100svh - var(--head-h) - 200px); min-height: 300px; overflow: hidden; background: #0d0b09; }
 .story-pic img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.05); transition: transform 1.6s ease-out; }
 .story-pic.in img { transform: scale(1); }
-.story-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, .72) 100%); }
-.story-title { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(26px, 6vw, 60px); padding: 0 20px; color: #fff; text-align: center; }
-.code-tag { display: inline-block; margin-bottom: 0; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, .6); border-radius: 99px;
-  font: 600 11px var(--sans); letter-spacing: .2em; color: #fff; }
-.story-title h3, .farm-hero h1 { margin: 14px 0 0; font: 500 clamp(32px, 6.5vw, 66px)/1.02 var(--display); text-transform: uppercase; letter-spacing: .05em; text-shadow: 0 2px 18px rgba(0, 0, 0, .4); }
-.story-title .script, .farm-hero .script { color: #f0cf96; font-size: clamp(26px, 4.4vw, 42px); margin-top: 6px; }
-.story-info { padding: clamp(50px, 8vw, 90px) 20px; text-align: center; background: var(--bg); }
+.code-tag { display: inline-block; margin-bottom: 0; padding: 6px 12px; border: 1px solid var(--gold); border-radius: 99px;
+  font: 600 11px var(--sans); letter-spacing: .2em; color: var(--accent); }
+.story-name h3, .farm-name h1 { margin: 12px 0 0; font: 500 clamp(30px, 5.2vw, 58px)/1.04 var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--ink); }
+.story-name .script, .farm-name .script { color: var(--accent); font-size: clamp(26px, 3.8vw, 40px); line-height: 1.15; margin-top: 4px; }
+.story-info { padding: 30px 20px clamp(50px, 8vw, 90px); text-align: center; background: var(--bg); border-top: 2px solid var(--gold); }
+.story-name + .reveal { margin-top: clamp(30px, 5vw, 50px); }
 .story:nth-child(even) .story-info { background: var(--bg-alt); }
 .story-facts { margin: 0; font: 600 11.5px/2 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
 .headline { margin: 16px auto 10px; max-width: 720px; font: italic 400 clamp(19px, 2.6vw, 25px)/1.4 var(--display); color: var(--accent); }
@@ -125,11 +127,11 @@ a.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
 .box p b { color: var(--ink); }
 
 /* farm page */
-.farm-hero { position: relative; height: calc(100svh - var(--head-h)); min-height: 460px; overflow: hidden; color: #fff; background: #0d0b09; }
+.farm-hero { position: relative; height: calc(100svh - var(--head-h) - 190px); min-height: 300px; overflow: hidden; color: #fff; background: #0d0b09; }
 .farm-hero > img { width: 100%; height: 100%; object-fit: cover; }
-.farm-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, .2) 0%, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, .75) 100%); }
-.farm-hero-text { position: absolute; z-index: 1; left: 0; right: 0; bottom: 70px; padding: 0 20px; text-align: center; }
-.farm-hero-text .kicker { color: #f0cf96; }
+.farm-name { padding: 28px 20px 0; text-align: center; border-top: 2px solid var(--gold); }
+.farm-name .kicker { margin-bottom: 0; }
+.farm-name + .details { padding-top: clamp(44px, 6vw, 64px); }
 .view-all { position: absolute; z-index: 2; right: 18px; top: 18px; }
 .view-all.pill { border-color: rgba(255, 255, 255, .7); color: #fff; background: rgba(0, 0, 0, .35); backdrop-filter: blur(4px); cursor: pointer; }
 .details { max-width: 800px; margin: 0 auto; padding: clamp(60px, 9vw, 100px) 20px; text-align: center; }
@@ -164,12 +166,13 @@ a.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
 .shot figcaption b { color: var(--accent); font-weight: 700; letter-spacing: .08em; margin-right: 8px; }
 .others { padding: clamp(60px, 8vw, 90px) 0 20px; }
 .other-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; max-width: 980px; margin: 30px auto 0; padding: 0 16px; }
-.other { position: relative; display: block; overflow: hidden; border-radius: 8px; text-decoration: none; color: #fff; }
+.other { position: relative; display: block; overflow: hidden; border-radius: 8px; text-decoration: none; color: var(--ink); background: var(--box); border: 1px solid var(--line); }
 .other img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .5s; }
 .other:hover img { transform: scale(1.05); }
-.other span { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 30px 8px 14px;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .75)); font: 500 15px var(--display); text-transform: uppercase; letter-spacing: .05em; text-align: center; }
-.other b { font: 700 10px var(--sans); letter-spacing: .14em; color: #f0cf96; }
+.other span { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 8px 14px;
+  font: 500 15px var(--display); text-transform: uppercase; letter-spacing: .05em; text-align: center; border-top: 2px solid var(--gold); }
+.other b { font: 700 10px var(--sans); letter-spacing: .14em; color: var(--accent); }
+.other:hover span { color: var(--accent); }
 
 /* guest reviews (from AmberHouse OS) and the form to write one */
 .reviews { padding: clamp(60px, 9vw, 100px) 20px; text-align: center; background: var(--bg-alt); }
@@ -236,67 +239,68 @@ button.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
 .thanks { font-size: 44px; margin-top: 22px; }
 
 /* about us (founder, 16-12-2026: below "Book your farm stay"; home page only) */
-.about { padding: clamp(60px, 9vw, 100px) 20px; text-align: center; background: var(--bg-alt); }
+.about { padding: clamp(60px, 9vw, 100px) 20px; text-align: center; background: var(--bg); }
 .ab-nums { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; max-width: 980px; margin: 44px auto 0; }
 .ab-num { border-top: 2px solid var(--gold); padding-top: 12px; }
 .ab-num b { display: block; font: 500 clamp(24px, 3vw, 34px)/1.15 var(--display); font-variant-numeric: lining-nums; color: var(--accent); }
 .ab-num > span { display: block; margin-top: 6px; font: 600 10.5px/1.6 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .ab-how { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 980px; margin: 40px auto 0; text-align: left; }
 .ab-how .box p { margin: 0; }
-.about + .reviews { border-top: 1px solid var(--line); }
 @media (max-width: 760px) {
   .ab-nums { grid-template-columns: repeat(2, 1fr); }
   .ab-num:last-child { grid-column: 1 / -1; }
   .ab-how { grid-template-columns: 1fr; }
 }
-/* the founder's own About us text (17-12-2026): an easy-reading column, then his two closing lines */
-.ab-story { max-width: 720px; margin: 0 auto; text-align: left; }
-.ab-story p { margin: 0 0 16px; font: 400 clamp(15px, 1.7vw, 17px)/1.8 var(--sans); color: var(--muted); }
+/* the founder's own About us text (17-12-2026), in two columns side by side on a laptop (founder: "write about
+   us side by side so it is easy to read rather scrolling"), one column on a phone; then his two closing lines */
+.ab-story { max-width: 980px; margin: 0 auto; text-align: left; columns: 2; column-gap: 56px; column-rule: 1px solid var(--line); }
+.ab-story p { margin: 0 0 16px; font: 400 clamp(15px, 1.5vw, 16.5px)/1.8 var(--sans); color: var(--muted); orphans: 3; widows: 3; }
+@media (max-width: 860px) { .ab-story { columns: 1; max-width: 720px; } }
 .ab-story p:first-child { color: var(--ink); }
 .ab-tag { font-size: clamp(28px, 4.4vw, 40px); line-height: 1.2; margin-top: 26px; text-wrap: balance; }
 .ab-line { margin: 10px auto 0; max-width: 720px; font: 600 11px/1.7 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); text-wrap: balance; }
 
-/* slides 2 and 3 of the partner presentation, "as it is" (founder, 17-12-2026): the deck's own colours and
-   type in both the dark and light versions, rebuilt so they read on a phone */
-.deck { --d-paper: #f8f3eb; --d-sand: #efe5d6; --d-card: #fbf8f2; --d-dark: #16120e; --d-gold: #c08a45; --d-gold-deep: #84591c;
-  --d-ink: #2a211a; --d-muted: #5e5145; --d-line: #d8c7ad; --d-on-dark: #ddd0bd;
-  background: var(--d-paper); color: var(--d-ink); color-scheme: light; padding: clamp(56px, 8vw, 96px) clamp(18px, 5vw, 64px);
-  font: 400 17px/1.55 var(--sans); }
-.deck.sand { background: var(--d-sand); }
-.deck-in { max-width: 1120px; margin: 0 auto; }
-.deck p { margin: 0; }
-.deck-eyebrow { margin-bottom: 12px !important; font: 600 13px/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--d-gold-deep); }
-.deck-h2 { margin: 0; font: 600 clamp(32px, 4.6vw, 48px)/1.08 "Cormorant Garamond", Georgia, serif; color: var(--d-ink); }
-.deck-h3 { margin: 10px 0 0; font: 600 clamp(22px, 2.6vw, 28px)/1.12 "Cormorant Garamond", Georgia, serif; color: var(--d-ink); }
-.deck-lead { margin-top: 8px !important; font-size: clamp(15px, 1.6vw, 17px); color: var(--d-muted); }
-.deck-small { font-size: 14px; line-height: 1.45; color: var(--d-muted); }
-.deck-pcards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
-.deck-pcard { background: var(--d-card); border: 1px solid var(--d-line); padding: 26px 30px 28px; }
-.deck-big { font: 600 clamp(34px, 4.6vw, 46px)/1.1 var(--sans); letter-spacing: -.01em; color: var(--d-gold-deep); }
-.deck-answer { margin-top: 24px; background: var(--d-dark); padding: 24px 30px; }
-.deck-answer-text { font-size: clamp(15px, 1.6vw, 17px); color: var(--d-paper); }
-.deck-answer-strong { font-weight: 600; color: var(--d-gold); }
-.deck-answer-note { margin-top: 6px !important; font-size: 14px; color: var(--d-on-dark); }
-.deck-map { display: grid; grid-template-columns: 5fr 8fr; gap: 32px; align-items: stretch; }
-.deck-map-left { display: flex; flex-direction: column; }
-.deck-farms { display: flex; flex-direction: column; gap: 14px; margin-top: 26px; }
-.deck-frow { display: flex; gap: 14px; align-items: flex-start; }
-.deck-fnum { flex: none; width: 30px; font: 600 17px/1.25 var(--sans); color: var(--d-gold-deep); }
-.deck-fname { font: 600 17px/1.25 var(--sans); color: var(--d-ink); }
-.deck-fmeta { font-size: 14px; line-height: 1.35; color: var(--d-muted); }
-.deck-map-note { margin-top: auto !important; padding-top: 18px; }
-.deck-map-svg { display: block; width: 100%; height: auto; }
-@media (max-width: 860px) { .deck-map { grid-template-columns: 1fr; } .deck-map-note { margin-top: 18px !important; padding-top: 0; } }
-@media (max-width: 640px) { .deck-pcards { grid-template-columns: 1fr; } }
-/* slide 10, "Real farms, honest reviews": the text on the left, the deck's three photos on the right */
-.deck-proof { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: center; }
-.deck-proof-text { margin-top: 18px !important; max-width: 420px; }
-.deck-proof-text + .deck-proof-text { margin-top: 10px !important; }
-.deck-pp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.deck-pp img { display: block; width: 100%; height: auto; object-fit: cover; }
-.deck-pp-main { grid-column: 1 / -1; aspect-ratio: 828 / 372; }
-.deck-pp-a, .deck-pp-b { aspect-ratio: 408 / 267; }
-@media (max-width: 860px) { .deck-proof { grid-template-columns: 1fr; gap: 26px; } .deck-proof-text { max-width: none; } }
+/* slides 2, 3 and 10 of the partner presentation in the website's own look (founder, 17-12-2026: "not matching
+   with our website... match the symmetry"): dark or light with the switch, the big heading, its script line and
+   ornament, everything centred; the page colours alternate down the home page */
+.deck-sec { padding: clamp(60px, 9vw, 100px) 20px; text-align: center; background: var(--bg); }
+.deck-sec.alt { background: var(--bg-alt); }
+.deck-sec + .reviews { background: var(--bg); }
+.pr-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 980px; margin: 8px auto 0; }
+.pr-card { display: flex; flex-direction: column; align-items: center; }
+.box .pr-big { margin: 0; font: 500 clamp(36px, 4.4vw, 50px)/1.05 var(--display); font-variant-numeric: lining-nums; color: var(--accent); }
+.pr-title { max-width: 330px; text-wrap: balance; margin: 14px 0 10px; font: 500 clamp(17px, 1.9vw, 21px)/1.35 var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--ink); }
+.box.pr-card p:last-child { margin: 0; max-width: 360px; }
+.pr-answer { max-width: 980px; margin: 22px auto 0; border-color: var(--gold); }
+.pr-answer h4 { font-size: 12px; }
+.box.pr-answer p { max-width: 640px; margin: 0 auto; font-size: 15px; color: var(--ink); }
+.box.pr-answer .pr-note { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.mp-map { max-width: 640px; margin: 4px auto 0; }
+.mp-svg { display: block; width: 100%; height: auto; }
+.mp-rings { stroke: var(--muted); opacity: .45; }
+.mp-muted { fill: var(--muted); }
+.mp-roads { stroke: var(--gold); }
+.mp-road-names { fill: var(--accent); font-family: var(--display); }
+.mp-ink { fill: var(--ink); }
+.mp-pins { fill: var(--accent); stroke: var(--bg-alt); }
+.mp-pin-nums { fill: var(--bg-alt); }
+.mp-farms { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; max-width: var(--wrap); margin: 30px auto 0; }
+.mp-farm { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 12px; border-top: 2px solid var(--gold); text-decoration: none; }
+.mp-farm b { font: 500 clamp(22px, 2.6vw, 28px)/1.1 var(--display); font-variant-numeric: lining-nums; color: var(--accent); }
+.mp-name { font: 500 14px/1.3 var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--ink); text-wrap: balance; }
+.mp-farm:hover .mp-name { color: var(--accent); }
+.mp-meta { font: 600 10.5px/1.7 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+@media (min-width: 1100px) { .mp-name { white-space: nowrap; } }
+.mp-note { max-width: 640px; margin: 26px auto 0; font: 400 13px/1.6 var(--sans); color: var(--muted); text-wrap: balance; }
+.pf-lead { max-width: 760px; text-wrap: balance; }
+.pf-lead + .pf-lead { margin-top: 6px; }
+.pf-photos { margin-top: 34px; }
+.pf-photos .shot img { border-radius: 6px; }
+@media (max-width: 760px) {
+  .pr-cards { grid-template-columns: 1fr; }
+  .mp-farms { grid-template-columns: repeat(2, 1fr); }
+  .mp-farm:last-child { grid-column: 1 / -1; }
+}
 
 /* footer: newsletter, social, farms, all rights reserved */
 .band { background: #0d0b09; color: #efe2cc; padding: 40px clamp(16px, 4vw, 40px) 24px; }
@@ -379,7 +383,7 @@ button.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
   .dl .g { display: block; white-space: normal; text-wrap: balance; }
   .ideal .lbl { display: block; margin: 0 0 6px; }
 }
-h1, h2, h3, h4, .headline, .under-big, .gallery-note, .rv-intro, .kicker, .book-note, .story-title .script { text-wrap: balance; }
+h1, h2, h3, h4, .headline, .under-big, .gallery-note, .rv-intro, .kicker, .book-note, .story-name .script { text-wrap: balance; }
 .lead, .intro, .desc p, .rv-body, .band p, .box p { text-wrap: pretty; }
 .band-farms a, .rv-by a { white-space: nowrap; }
 /* phones: buttons one under another, all the same width */
