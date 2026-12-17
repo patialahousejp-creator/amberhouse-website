@@ -101,18 +101,16 @@ a.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
 /* the five farms, one at a time: a full-screen picture, then its information */
 .farms-head { padding: clamp(60px, 9vw, 100px) 20px 50px; background: var(--bg-alt); text-align: center; }
 .farm-index { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
-/* founder, 17-12-2026: "The name of farms are merging in their respective pictures": no writing on a photo. The
-   picture keeps the screen less the name's height, and the name sits on the page colour just below it, under a
-   gold line, so picture and name are seen together */
-.story-pic { display: block; position: relative; height: calc(100svh - var(--head-h) - 200px); min-height: 300px; overflow: hidden; background: #0d0b09; }
+.story-pic { display: block; position: relative; height: 88svh; min-height: 420px; overflow: hidden; background: #0d0b09; }
 .story-pic img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.05); transition: transform 1.6s ease-out; }
 .story-pic.in img { transform: scale(1); }
-.code-tag { display: inline-block; margin-bottom: 0; padding: 6px 12px; border: 1px solid var(--gold); border-radius: 99px;
-  font: 600 11px var(--sans); letter-spacing: .2em; color: var(--accent); }
-.story-name h3, .farm-name h1 { margin: 12px 0 0; font: 500 clamp(30px, 5.2vw, 58px)/1.04 var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--ink); }
-.story-name .script, .farm-name .script { color: var(--accent); font-size: clamp(26px, 3.8vw, 40px); line-height: 1.15; margin-top: 4px; }
-.story-info { padding: 30px 20px clamp(50px, 8vw, 90px); text-align: center; background: var(--bg); border-top: 2px solid var(--gold); }
-.story-name + .reveal { margin-top: clamp(30px, 5vw, 50px); }
+.story-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, .72) 100%); }
+.story-title { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(26px, 6vw, 60px); padding: 0 20px; color: #fff; text-align: center; }
+.code-tag { display: inline-block; margin-bottom: 0; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, .6); border-radius: 99px;
+  font: 600 11px var(--sans); letter-spacing: .2em; color: #fff; }
+.story-title h3, .farm-hero h1 { margin: 14px 0 0; font: 500 clamp(32px, 6.5vw, 66px)/1.02 var(--display); text-transform: uppercase; letter-spacing: .05em; text-shadow: 0 2px 18px rgba(0, 0, 0, .4); }
+.story-title .script, .farm-hero .script { color: #f0cf96; font-size: clamp(26px, 4.4vw, 42px); margin-top: 6px; }
+.story-info { padding: clamp(50px, 8vw, 90px) 20px; text-align: center; background: var(--bg); }
 .story:nth-child(even) .story-info { background: var(--bg-alt); }
 .story-facts { margin: 0; font: 600 11.5px/2 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
 .headline { margin: 16px auto 10px; max-width: 720px; font: italic 400 clamp(19px, 2.6vw, 25px)/1.4 var(--display); color: var(--accent); }
@@ -127,11 +125,11 @@ a.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
 .box p b { color: var(--ink); }
 
 /* farm page */
-.farm-hero { position: relative; height: calc(100svh - var(--head-h) - 190px); min-height: 300px; overflow: hidden; color: #fff; background: #0d0b09; }
+.farm-hero { position: relative; height: calc(100svh - var(--head-h)); min-height: 460px; overflow: hidden; color: #fff; background: #0d0b09; }
 .farm-hero > img { width: 100%; height: 100%; object-fit: cover; }
-.farm-name { padding: 28px 20px 0; text-align: center; border-top: 2px solid var(--gold); }
-.farm-name .kicker { margin-bottom: 0; }
-.farm-name + .details { padding-top: clamp(44px, 6vw, 64px); }
+.farm-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, .2) 0%, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, .75) 100%); }
+.farm-hero-text { position: absolute; z-index: 1; left: 0; right: 0; bottom: 70px; padding: 0 20px; text-align: center; }
+.farm-hero-text .kicker { color: #f0cf96; }
 .view-all { position: absolute; z-index: 2; right: 18px; top: 18px; }
 .view-all.pill { border-color: rgba(255, 255, 255, .7); color: #fff; background: rgba(0, 0, 0, .35); backdrop-filter: blur(4px); cursor: pointer; }
 .details { max-width: 800px; margin: 0 auto; padding: clamp(60px, 9vw, 100px) 20px; text-align: center; }
@@ -166,13 +164,12 @@ a.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
 .shot figcaption b { color: var(--accent); font-weight: 700; letter-spacing: .08em; margin-right: 8px; }
 .others { padding: clamp(60px, 8vw, 90px) 0 20px; }
 .other-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; max-width: 980px; margin: 30px auto 0; padding: 0 16px; }
-.other { position: relative; display: block; overflow: hidden; border-radius: 8px; text-decoration: none; color: var(--ink); background: var(--box); border: 1px solid var(--line); }
+.other { position: relative; display: block; overflow: hidden; border-radius: 8px; text-decoration: none; color: #fff; }
 .other img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .5s; }
 .other:hover img { transform: scale(1.05); }
-.other span { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 8px 14px;
-  font: 500 15px var(--display); text-transform: uppercase; letter-spacing: .05em; text-align: center; border-top: 2px solid var(--gold); }
-.other b { font: 700 10px var(--sans); letter-spacing: .14em; color: var(--accent); }
-.other:hover span { color: var(--accent); }
+.other span { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 30px 8px 14px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .75)); font: 500 15px var(--display); text-transform: uppercase; letter-spacing: .05em; text-align: center; }
+.other b { font: 700 10px var(--sans); letter-spacing: .14em; color: #f0cf96; }
 
 /* guest reviews (from AmberHouse OS) and the form to write one */
 .reviews { padding: clamp(60px, 9vw, 100px) 20px; text-align: center; background: var(--bg-alt); }
@@ -383,7 +380,7 @@ button.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
   .dl .g { display: block; white-space: normal; text-wrap: balance; }
   .ideal .lbl { display: block; margin: 0 0 6px; }
 }
-h1, h2, h3, h4, .headline, .under-big, .gallery-note, .rv-intro, .kicker, .book-note, .story-name .script { text-wrap: balance; }
+h1, h2, h3, h4, .headline, .under-big, .gallery-note, .rv-intro, .kicker, .book-note, .story-title .script { text-wrap: balance; }
 .lead, .intro, .desc p, .rv-body, .band p, .box p { text-wrap: pretty; }
 .band-farms a, .rv-by a { white-space: nowrap; }
 /* phones: buttons one under another, all the same width */
