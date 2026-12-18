@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pinyon+Script&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=dcc3d27d6c13">
 </head>
 <body>
 <header class="site-header">
@@ -27,16 +27,19 @@
     <img src="assets/brand/emblem.png" alt="" width="32" height="40">
     <span class="brand-text"><b>Amber House</b><small>India</small></span>
   </a>
-  <nav class="nav" aria-label="Main">
-    <a href="index.html#farms">Our farms</a>
-    <a href="index.html#choose">How to book</a>
+  <nav class="nav" id="main-nav" aria-label="Main">
+    <a href="index.html" class="on" aria-current="page">Home</a>
+    <a href="our-farms.html">Our farms</a>
+    <a href="how-to-book.html">How to book</a>
     <a href="amber-house-india-catalogue.pdf" download>Catalogue (PDF)</a>
-    <a href="index.html#reviews">Reviews</a>
-    <a href="index.html#about">About us</a>
-    <a href="#contact">Contact</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="about-us.html">About us</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
   </nav>
   <button class="theme-toggle" type="button" aria-label="Switch to the light version">☀</button>
   <a class="pill solid call" href="tel:+919785911911" aria-label="Call +91 97859 11911"><span class="call-long">Call +91 97859 11911</span><span class="call-short">Call us</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open the menu"><span></span><span></span><span></span></button>
 </header>
 
 <main>
@@ -74,7 +77,7 @@
 <div class="stories">
 <article class="story" id="ah-01">
   <a class="story-pic" href="farms/the-ganga-farm.html" aria-label="The Ganga Farm: see the farm and its photos">
-    <img src="assets/photos/photo-45-1600.webp" srcset="assets/photos/photo-45-800.webp 800w, assets/photos/photo-45-1600.webp 1600w" sizes="100vw"
+    <img src="assets/photos/photo-45-4202a43a-1600.webp" srcset="assets/photos/photo-45-4202a43a-800.webp 800w, assets/photos/photo-45-4202a43a-1600.webp 1600w" sizes="100vw"
       alt="The Ganga Farm: The farmhouse at night" style="object-position:50% 50%" loading="lazy">
     <div class="story-title"><span class="code-tag">AH-01</span><h3>The Ganga Farm</h3><p class="script">heritage &amp; Rajasthani craft</p></div>
   </a>
@@ -84,7 +87,7 @@
       <p class="headline">A heritage farmhouse full of Rajasthani craft</p>
       <p class="lead">A heritage-style farmhouse with a carved balcony, a big lawn and a garden cottage with a brass swing. Inside are carved-wood bedrooms under chandeliers, a four-poster suite, a hand-painted courtyard lounge and a bar built from the front of a vintage van. A round plunge pool sits under a canopy in the garden.</p>
       <div class="pills"><span class="pill">Plunge pool</span><span class="pill">Lawn</span><span class="pill">Bar corner</span><span class="pill">Courtyard lounge</span><span class="pill">Garden cottage</span></div>
-      <div class="cta"><a class="pill solid big-pill" href="farms/the-ganga-farm.html">See the farm &amp; 10 photos</a>
+      <div class="cta"><a class="pill solid big-pill" href="farms/the-ganga-farm.html">See the farm &amp; 11 photos</a>
         <a class="pill wa big-pill" href="https://wa.me/919785911911?text=Hello%20Amber%20House%20India%2C%20I%20would%20like%20to%20ask%20about%20AH-01%20The%20Ganga%20Farm.%20Dates%3A%20%2C%20Guests%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Ask about AH-01</a></div>
     </div>
   </div>
@@ -169,7 +172,7 @@
   <div class="box reveal">
     <h4>Our catalogue</h4>
     <p>All five farms with their photos, details and codes in one PDF, to keep or share with your family
-    (12 pages, 7 MB).</p>
+    (12 pages, 8 MB).</p>
     <a class="pill solid" href="amber-house-india-catalogue.pdf" download>Download the catalogue (PDF)</a>
   </div>
 </section>
@@ -195,7 +198,7 @@
     <p class="pr-note">Outdoor music ends at 10 pm, as the law requires. The party carries on indoors.</p>
   </div>
 </section>
-<section class="book-pic"><img src="assets/photos/photo-32-1600.webp" alt="Bonfire on the lawn at Free Birds Bungalow" loading="lazy"><svg class="torn" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path class="under" d="M0 40V14l24 5 21-8 30 7 19-6 33 9 22-7 27 5 31-9 18 6 35-4 22 8 29-7 21 5 33-8 19 7 28-3 24 6 31-9 22 7 27-4 30 8 19-6 34 5 23-7 28 6 25-8 32 9 20-5 29 4 23-7 35 8 18-5 30 6 26-8 21 7 33-5 24 6 28-7 22 5 31-6 19 8 27-6 34 5 21-7 25 6 30-8 22 7 24-4 31 6 19-7 28 5 23-6V40Z"/><path class="over" d="M0 40V24l29 4 22-6 31 5 18-4 35 6 20-5 26 4 33-6 19 5 30-3 25 6 27-5 22 4 31-6 20 5 28-2 26 5 29-6 24 5 25-3 32 6 18-4 33 4 21-5 30 5 23-6 31 6 22-4 27 3 25-5 33 6 20-4 28 5 24-6 23 5 31-4 22 5 29-5 25 4 28-5 21 6 26-4 32 4 23-5 24 5 29-6 25 5 22-3 30 5 21-5 27 4 25-5V40Z"/></svg></section>
+<section class="book-pic"><img src="assets/photos/photo-32-1600.webp" alt="Bonfire on the lawn at Free Birds Bungalow" loading="lazy"></section>
 <section class="book" id="contact">
   <div class="reveal">
     <h2 class="big">Book your</h2>
@@ -375,6 +378,6 @@
   </form>
 </dialog>
 <script type="application/json" id="farm-keys">{"gangafarm": {"name": "The Ganga Farm", "url": "farms/the-ganga-farm.html"}, "freebirdsbungalow": {"name": "Free Birds Bungalow", "url": "farms/free-birds-bungalow.html"}, "vijaypurabagh": {"name": "Vijaypura Bagh", "url": "farms/vijaypura-bagh.html"}, "bidarifarm": {"name": "Bidari Farm", "url": "farms/bidari-farm.html"}, "sukhamfarm": {"name": "Sukham Farm", "url": "farms/sukham-farm.html"}}</script>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=dcc3d27d6c13" defer></script>
 </body>
 </html>

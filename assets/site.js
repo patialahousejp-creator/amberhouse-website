@@ -18,6 +18,25 @@
     paint();
   });
 
+  // The menu on phones and tablets: the button opens it under the header; a choice, Escape or a tap elsewhere closes it.
+  const header = document.querySelector(".site-header");
+  const menuButton = document.querySelector(".menu-toggle");
+  const setMenu = (open) => {
+    header.classList.toggle("open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Close the menu" : "Open the menu");
+  };
+  if (header && menuButton) {
+    menuButton.addEventListener("click", () => setMenu(!header.classList.contains("open")));
+    header.querySelectorAll(".nav a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && header.classList.contains("open")) { setMenu(false); menuButton.focus(); }
+    });
+    document.addEventListener("click", (event) => {
+      if (header.classList.contains("open") && !header.contains(event.target)) setMenu(false);
+    });
+  }
+
   // Each picture and its information come into view as you scroll to them.
   const reveal = document.querySelectorAll(".reveal, .story-pic");
   if ("IntersectionObserver" in window) {
@@ -60,6 +79,41 @@
       } finally {
         button.disabled = false;
       }
+    });
+  }
+
+  // Contact page: the enquiry opens WhatsApp with the guest's message already written; nothing is sent or saved
+  // by this website.
+  const enquiry = document.querySelector(".enquiry");
+  if (enquiry) {
+    const f = enquiry.elements;
+    const note = enquiry.querySelector(".rv-msg");
+    const today = new Date();
+    const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    f.from.min = iso(today);
+    f.to.min = iso(today);
+    f.from.addEventListener("change", () => {
+      f.to.min = f.from.value || iso(today);
+      if (f.to.value && f.to.value < f.to.min) f.to.value = "";
+    });
+    const long = (value) => new Date(`${value}T00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+    enquiry.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = f.name.value.trim();
+      if (!name) {
+        note.textContent = "Please write your name.";
+        f.name.focus();
+        return;
+      }
+      note.textContent = "";
+      const lines = ["Hello Amber House India, I would like to book a farm stay.", `Name: ${name}`,
+        `Farm: ${f.farm.value || "Not sure yet"}`];
+      if (f.from.value) lines.push(`Dates: ${long(f.from.value)}${f.to.value ? ` to ${long(f.to.value)}` : ""}`);
+      if (f.stay.value) lines.push(`Guests staying the night: ${f.stay.value}`);
+      if (f.party.value) lines.push(`Party guests: ${f.party.value}`);
+      if (f.occasion.value) lines.push(`Occasion: ${f.occasion.value}`);
+      if (f.note.value.trim()) lines.push(f.note.value.trim());
+      window.open(`https://wa.me/${enquiry.dataset.wa}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
     });
   }
 
@@ -153,6 +207,17 @@
           section.dataset.all = "1";
           render();
         });
+        // the Reviews page: one farm at a time (its "Write a review" then starts with that farm chosen)
+        const filters = section.querySelectorAll("[data-filter]");
+        for (const button of filters) {
+          button.addEventListener("click", () => {
+            section.dataset.farm = button.dataset.filter;
+            for (const other of filters) other.setAttribute("aria-pressed", String(other === button));
+            const write = section.querySelector("[data-review]");
+            if (write) write.dataset.review = button.dataset.filter;
+            render();
+          });
+        }
       }
     }
     // Asking for the reviews also wakes the app, so a review written now is sent quickly.

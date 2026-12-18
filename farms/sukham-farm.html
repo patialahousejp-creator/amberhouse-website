@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pinyon+Script&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=dcc3d27d6c13">
 </head>
 <body>
 <header class="site-header">
@@ -27,16 +27,19 @@
     <img src="../assets/brand/emblem.png" alt="" width="32" height="40">
     <span class="brand-text"><b>Amber House</b><small>India</small></span>
   </a>
-  <nav class="nav" aria-label="Main">
-    <a href="../index.html#farms">Our farms</a>
-    <a href="../index.html#choose">How to book</a>
+  <nav class="nav" id="main-nav" aria-label="Main">
+    <a href="../index.html">Home</a>
+    <a href="../our-farms.html" class="on" aria-current="page">Our farms</a>
+    <a href="../how-to-book.html">How to book</a>
     <a href="../amber-house-india-catalogue.pdf" download>Catalogue (PDF)</a>
-    <a href="#reviews">Reviews</a>
-    <a href="../index.html#about">About us</a>
-    <a href="#contact">Contact</a>
+    <a href="../reviews.html">Reviews</a>
+    <a href="../about-us.html">About us</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../contact.html">Contact</a>
   </nav>
   <button class="theme-toggle" type="button" aria-label="Switch to the light version">☀</button>
   <a class="pill solid call" href="tel:+919785911911" aria-label="Call +91 97859 11911"><span class="call-long">Call +91 97859 11911</span><span class="call-short">Call us</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open the menu"><span></span><span></span><span></span></button>
 </header>
 
 <main>
@@ -73,11 +76,11 @@
 <script type="application/json" id="photos">[{"src": "../assets/photos/photo-08-1600.webp", "code": "AH-05-01", "caption": "Pool and jacuzzi at dusk"}, {"src": "../assets/photos/photo-43-1600.webp", "code": "AH-05-02", "caption": "The pool court in the evening"}, {"src": "../assets/photos/photo-07-1600.webp", "code": "AH-05-03", "caption": "The house and lawn"}, {"src": "../assets/photos/photo-42-1600.webp", "code": "AH-05-04", "caption": "Room with coloured-glass windows"}]</script>
 <section class="others">
   <h2 class="rule-title reveal"><span>Our other farms</span></h2>
-  <div class="other-list"><a class="other" href="the-ganga-farm.html"><img src="../assets/photos/photo-45-800.webp" alt="" loading="lazy" style="object-position:50% 50%"><span><b>AH-01</b>The Ganga Farm</span></a><a class="other" href="free-birds-bungalow.html"><img src="../assets/photos/photo-35-800.webp" alt="" loading="lazy" style="object-position:50% 60%"><span><b>AH-02</b>Free Birds Bungalow</span></a><a class="other" href="vijaypura-bagh.html"><img src="../assets/photos/photo-10-800.webp" alt="" loading="lazy" style="object-position:50% 50%"><span><b>AH-03</b>Vijaypura Bagh</span></a><a class="other" href="bidari-farm.html"><img src="../assets/photos/photo-29-800.webp" alt="" loading="lazy" style="object-position:50% 50%"><span><b>AH-04</b>Bidari Farm</span></a></div>
+  <div class="other-list"><a class="other" href="the-ganga-farm.html"><img src="../assets/photos/photo-45-4202a43a-800.webp" alt="" loading="lazy" style="object-position:50% 50%"><span><b>AH-01</b>The Ganga Farm</span></a><a class="other" href="free-birds-bungalow.html"><img src="../assets/photos/photo-35-800.webp" alt="" loading="lazy" style="object-position:50% 60%"><span><b>AH-02</b>Free Birds Bungalow</span></a><a class="other" href="vijaypura-bagh.html"><img src="../assets/photos/photo-10-800.webp" alt="" loading="lazy" style="object-position:50% 50%"><span><b>AH-03</b>Vijaypura Bagh</span></a><a class="other" href="bidari-farm.html"><img src="../assets/photos/photo-29-800.webp" alt="" loading="lazy" style="object-position:50% 50%"><span><b>AH-04</b>Bidari Farm</span></a></div>
 </section>
 </main>
 
-<section class="book-pic"><img src="../assets/photos/photo-32-1600.webp" alt="Bonfire on the lawn at Free Birds Bungalow" loading="lazy"><svg class="torn" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path class="under" d="M0 40V14l24 5 21-8 30 7 19-6 33 9 22-7 27 5 31-9 18 6 35-4 22 8 29-7 21 5 33-8 19 7 28-3 24 6 31-9 22 7 27-4 30 8 19-6 34 5 23-7 28 6 25-8 32 9 20-5 29 4 23-7 35 8 18-5 30 6 26-8 21 7 33-5 24 6 28-7 22 5 31-6 19 8 27-6 34 5 21-7 25 6 30-8 22 7 24-4 31 6 19-7 28 5 23-6V40Z"/><path class="over" d="M0 40V24l29 4 22-6 31 5 18-4 35 6 20-5 26 4 33-6 19 5 30-3 25 6 27-5 22 4 31-6 20 5 28-2 26 5 29-6 24 5 25-3 32 6 18-4 33 4 21-5 30 5 23-6 31 6 22-4 27 3 25-5 33 6 20-4 28 5 24-6 23 5 31-4 22 5 29-5 25 4 28-5 21 6 26-4 32 4 23-5 24 5 29-6 25 5 22-3 30 5 21-5 27 4 25-5V40Z"/></svg></section>
+<section class="book-pic"><img src="../assets/photos/photo-32-1600.webp" alt="Bonfire on the lawn at Free Birds Bungalow" loading="lazy"></section>
 <section class="book" id="contact">
   <div class="reveal">
     <h2 class="big">Book your</h2>
@@ -171,6 +174,6 @@
   </form>
 </dialog>
 <script type="application/json" id="farm-keys">{"gangafarm": {"name": "The Ganga Farm", "url": "../farms/the-ganga-farm.html"}, "freebirdsbungalow": {"name": "Free Birds Bungalow", "url": "../farms/free-birds-bungalow.html"}, "vijaypurabagh": {"name": "Vijaypura Bagh", "url": "../farms/vijaypura-bagh.html"}, "bidarifarm": {"name": "Bidari Farm", "url": "../farms/bidari-farm.html"}, "sukhamfarm": {"name": "Sukham Farm", "url": "../farms/sukham-farm.html"}}</script>
-<script src="../assets/site.js" defer></script>
+<script src="../assets/site.js?v=dcc3d27d6c13" defer></script>
 </body>
 </html>
