@@ -267,7 +267,7 @@ button.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
 .ab-story { max-width: 980px; margin: 0 auto; text-align: left; columns: 2; column-gap: 56px; column-rule: 1px solid var(--line); }
 .ab-story p { margin: 0 0 16px; font: 400 clamp(15px, 1.5vw, 16.5px)/1.8 var(--sans); color: var(--muted); orphans: 3; widows: 3; }
 @media (max-width: 860px) { .ab-story { columns: 1; max-width: 720px; } }
-.ab-story p:first-child { color: var(--ink); }
+/* every paragraph the same colour (founder, 18-12-2026: "first paragraph colour is not matching. Match it with the rest") */
 .ab-tag { font-size: clamp(28px, 4.4vw, 40px); line-height: 1.2; margin-top: 26px; text-wrap: balance; }
 .ab-line { margin: 10px auto 0; max-width: 720px; font: 600 11px/1.7 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); text-wrap: balance; }
 
