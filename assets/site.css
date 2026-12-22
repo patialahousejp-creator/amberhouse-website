@@ -60,12 +60,13 @@ a.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
   cursor: pointer; font-size: 16px; line-height: 1; }
 .theme-toggle:hover { border-color: var(--gold); }
 .call-short { display: none; }
-.nav a { white-space: nowrap; }
-/* seven menu items since Home (17-12-2026): the short call button up to 1300px */
-@media (max-width: 1300px) { .nav { gap: 18px; } .call-long { display: none; } .call-short { display: inline; } }
-/* six menu items since "About us" (16-12-2026): tighter on laptops so the name and the call button stay on one line */
-@media (max-width: 1200px) { .nav { gap: 13px; } .nav a { font-size: 10px; letter-spacing: .12em; } .brand-text b, .call { white-space: nowrap; } }
-@media (max-width: 1020px) { .nav { display: none; } .theme-toggle { margin-left: auto; } .call { font-size: 9.5px; padding: 9px 12px; } }
+.nav a, .brand-text b, .call { white-space: nowrap; }
+/* nine menu items since "Celebrate with us" (22-12-2026): the short call button up to 1560px, smaller letters on
+   laptops so the name and the call button stay on one line, and the menu button up to 1200px */
+@media (max-width: 1560px) { .nav { gap: 17px; } .nav a { font-size: 10.5px; letter-spacing: .15em; } .call-long { display: none; } .call-short { display: inline; } }
+@media (max-width: 1320px) { .nav { gap: 13px; } .nav a { font-size: 10px; letter-spacing: .1em; } }
+@media (max-width: 1200px) { .nav { display: none; } .theme-toggle { margin-left: auto; } }
+@media (max-width: 1020px) { .call { font-size: 9.5px; padding: 9px 12px; } }
 @media (max-width: 480px) { .call-long { display: none; } .call-short { display: inline; } .brand-text b { font-size: 15px; } }
 .menu-toggle { display: none; flex: none; width: 38px; height: 38px; padding: 0; border-radius: 99px; border: 1px solid var(--line); background: none;
   color: var(--ink); cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
@@ -74,7 +75,7 @@ a.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
 .site-header.open .menu-toggle span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
 .site-header.open .menu-toggle span:nth-child(2) { opacity: 0; }
 .site-header.open .menu-toggle span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
-@media (max-width: 1020px) {
+@media (max-width: 1200px) {
   .menu-toggle { display: inline-flex; }
   .site-header.open .nav { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; margin: 0;
     padding: 4px clamp(14px, 4vw, 40px) 12px; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 18px 30px rgba(0, 0, 0, .3); }
@@ -488,6 +489,14 @@ button.pill:hover { transform: translateY(-1px); filter: brightness(1.08); }
   border-top: 1px solid rgba(239, 226, 204, .16); border-bottom: 1px solid rgba(239, 226, 204, .16); }
 .band-farms a { text-decoration: none; font: 500 15px var(--display); text-transform: uppercase; letter-spacing: .06em; }
 .band-farms a:hover { color: #ddb87d; }
+/* "Celebrate with us": the occasion pages, in every footer (founder, 22-12-2026) */
+.band-occasions { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 8px 24px; max-width: var(--wrap);
+  margin: 0 auto 18px; padding-bottom: 16px; border-bottom: 1px solid rgba(239, 226, 204, .16);
+  font: 600 10.5px/1.8 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.band-occasions b { color: #ddb87d; font-weight: 600; }
+.band-occasions a { text-decoration: none; white-space: nowrap; }
+.band-occasions a:hover { color: #ddb87d; }
+@media (max-width: 760px) { .band-occasions .oc-hub { flex-basis: 100%; text-align: center; } }
 .band-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; max-width: var(--wrap); margin: 0 auto;
   font: 600 10.5px/1.8 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
 .band-line a { text-decoration: none; }
@@ -543,6 +552,31 @@ h1, h2, h3, h4, .headline, .under-big, .gallery-note, .rv-intro, .kicker, .book-
   .cta { flex-direction: column; align-items: center; }
   .cta > .big-pill { width: min(100%, 320px); }
 }
+/* Occasion pages (founder, 22-12-2026: "Layout is good"): a card for every farm, its photo on top */
+.oc-farms { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; max-width: 1140px; margin: 0 auto; }
+.box.oc-card { flex: 1 1 300px; max-width: 350px; display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left; }
+.oc-pic { display: block; overflow: hidden; }
+.oc-pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .5s; }
+.oc-pic:hover img { transform: scale(1.04); }
+.oc-body { display: flex; flex: 1; flex-direction: column; padding: 20px 22px 24px; }
+.box .oc-code { margin: 0 0 6px; font: 600 10.5px/1.6 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+.oc-card h3 { margin: 0 0 6px; font: 500 26px/1.15 var(--display); }
+.oc-card h3 a { color: var(--ink); text-decoration: none; }
+.oc-card h3 a:hover { color: var(--accent); }
+.box .oc-meta { margin: 0 0 12px; font: 600 10.5px/1.7 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+.box.oc-card p { margin-bottom: 10px; }
+.box .oc-good b { display: block; font: 600 10px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.oc-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
+.oc-btns .pill { flex: 1 1 auto; padding-top: 10px; padding-bottom: 10px; }
+@media (max-width: 760px) { .box.oc-card { max-width: none; } }
+/* Celebrate with us: every occasion as an equal card, four in a row on a computer, two on a tablet, one on a phone */
+.cel-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; max-width: 1240px; margin: 40px auto 0; }
+.cel-grid .box.oc-card { max-width: none; }
+.cel-card .oc-body { padding: 18px 20px 22px; }
+.cel-card h3 { font-size: 24px; margin-bottom: 8px; }
+@media (max-width: 1100px) { .cel-grid { grid-template-columns: repeat(2, 1fr); max-width: 760px; } }
+@media (max-width: 560px) { .cel-grid { grid-template-columns: 1fr; } }
+
 /* every button big enough for a finger on a phone or tablet */
 @media (pointer: coarse), (max-width: 760px) {
   a.pill, button.pill { min-height: 44px; }
